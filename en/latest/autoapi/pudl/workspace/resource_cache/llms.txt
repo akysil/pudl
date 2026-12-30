@@ -1,0 +1,13 @@
+# PUDL
+
+> PUDL 0.0.0.dev11347 documentation
+
+2016-2026, Catalyst Cooperative, CC-BY-4.0
+
+## Pages in this subsection
+
+- [pudl.workspace.resource_cache](index.html.md): Implementations of datastore resource caches.
+
+## Optional
+
+- [Top-level llms.txt](../../../../llms.txt): Complete documentation index.
