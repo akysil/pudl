@@ -20,6 +20,8 @@
 
 * Pointed the table links in the [FERC Form 1 data dictionary](data_dictionaries/ferc1_db.html.md) at the current PUDL Data Viewer table previews, and
   removed the note saying they were not working. See PR [#5870](https://github.com/catalyst-cooperative/pudl/pull/5870).
+* Added description of EPA plants in [core_eia_\_entity_plants](data_dictionaries/pudl_db.html.md#core-eia-entity-plants) table
+  description. See [#5791](https://github.com/catalyst-cooperative/pudl/issues/5791) and [#5943](https://github.com/catalyst-cooperative/pudl/pull/5943).
 
 ### New Data Tests & Validations
 
@@ -32,6 +34,9 @@
   and other credits (61). Lines 34d and 46 subtract some of their inputs, so they
   use `negative_subcomponents_list`. All six pass with no exceptions. See issue
   [#5717](https://github.com/catalyst-cooperative/pudl/issues/5717) and PR [#5725](https://github.com/catalyst-cooperative/pudl/pull/5725).
+* Validated that ratios and fractions are between 0 and 1 across all PUDL tables.
+  See PR [#5899](https://github.com/catalyst-cooperative/pudl/pull/5899).
+* Added 0-100 bounds tests for percentage columns in PUDL tables. See PR [#5902](https://github.com/catalyst-cooperative/pudl/pull/5902).
 
 ### Bug Fixes & Data Cleaning
 
