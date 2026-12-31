@@ -37,9 +37,16 @@
 * Validated that ratios and fractions are between 0 and 1 across all PUDL tables.
   See PR [#5899](https://github.com/catalyst-cooperative/pudl/pull/5899).
 * Added 0-100 bounds tests for percentage columns in PUDL tables. See PR [#5902](https://github.com/catalyst-cooperative/pudl/pull/5902).
+* Replaced `expect_column_min_to_be_between` with
+  `expect_column_values_to_be_between` in 353 tests that check every value of a
+  column. The minimum test returns at most one row, so the `error_if` row limits set
+  on 92 of them could never be exceeded. See PR [#5949](https://github.com/catalyst-cooperative/pudl/pull/5949).
 
 ### Bug Fixes & Data Cleaning
 
+* Converted RUS Form 7 service interruption durations from hours to minutes for
+  2006 and 2007 in [core_rus7_\_yearly_service_interruptions](data_dictionaries/pudl_db.md#core-rus7-yearly-service-interruptions) and
+  [out_rus7_\_yearly_service_interruptions](data_dictionaries/pudl_db.md#out-rus7-yearly-service-interruptions). See [#5924](https://github.com/catalyst-cooperative/pudl/issues/5924).
 * Fixed incorrect and missing utility states in [core_eia860_\_scd_utilities](data_dictionaries/pudl_db.md#core-eia860-scd-utilities)
   and [out_eia_\_yearly_utilities](data_dictionaries/pudl_db.md#out-eia-yearly-utilities) from 2009 onward. Previously, the plant state
   on each EIA-860 ownership record counted as the operator’s state. See [#5917](https://github.com/catalyst-cooperative/pudl/issues/5917).
@@ -59,6 +66,9 @@
 * Reverted EIA-860 2025’s apparent split of Elwood Energy (`plant_id_eia` 55199)
   into a new plant, MPH Elwood (69979), since EPA CEMS, EIA-923, and EIA-860M
   still report all nine turbines under 55199. See [#5877](https://github.com/catalyst-cooperative/pudl/issues/5877) and [#5878](https://github.com/catalyst-cooperative/pudl/pull/5878).
+* Corrected ten historical steam plant capacities in FERC Form 1 Schedule 402,
+  including eight apparent unit errors and two apparent transcription errors.
+  See issue [#5913](https://github.com/catalyst-cooperative/pudl/issues/5913) and PR [#5938](https://github.com/catalyst-cooperative/pudl/pull/5938).
 
 ### Performance Improvements
 
